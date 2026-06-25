@@ -1,256 +1,376 @@
-
-<div id="container">
-
-<!-- HEADER -->
-<div class="top-box">
-  <h2 contenteditable="true">ಮಕ್ಕಳ ಜಾತಿವಾರು  ಘೋಷ್ವಾರೆ: ಶಾಲೆಯ ಹೆಸರು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ</h2>
-
-  <div class="info">
-    <span>ಶೈಕ್ಷಣಿಕ ವರ್ಷ:<b contenteditable="true">ಟೈಪ್‌ ಮಾಡಿ</b></span>
-    <span>ಕ್ಲಸ್ಟರ್: <b contenteditable="true">ಟೈಪ್‌ ಮಾಡಿ</b></span>
-    <span>ತಾಲ್ಲೂಕು: <b contenteditable="true">ಟೈಪ್‌ ಮಾಡಿ</b></span>
-    <span>ಜಿಲ್ಲೆ: <b contenteditable="true">ಸಿದ್ದಪಡಿಸಿದವರು ಮನೋಹರ ಆರ್‌ ಕೆ.ಜಿ.ಎಫ್</b></span>
-  </div>
-</div>
-
-<table id="dataTable"
-<thead>
-<tr>
-<th>ಕ್ರ.ಸಂ</th>
-<th>ತರಗತಿ</th>
-
-<th colspan="2">ಪರಿಶಿಷ್ಟ ಜಾತಿ</th>
-<th colspan="2">ಪರಿಶಿಷ್ಟ ಪಂಗಡ</th>
-<th colspan="2">OBC General</th>
-
-<th colspan="2">ಒಟ್ಟು</th>
-<th class="no-print">Action</th>
-</tr>
-
-<tr>
-<th></th>
-<th></th>
-
-<th>ಗಂಡು</th><th>ಹೆಣ್ಣು</th>
-<th>ಗಂಡು</th><th>ಹೆಣ್ಣು</th>
-<th>ಗಂಡು</th><th>ಹೆಣ್ಣು</th>
-
-<th>ಗಂಡು</th><th>ಹೆಣ್ಣು</th>
-<th class="no-print"></th>
-</tr>
-</thead>
-
-<tbody id="tbody"></tbody>
-</table>
-
-<br>
-<button class="no-print" onclick="addRow()">➕ Row Add</button>
-<button class="no-print print-btn" onclick="window.print()">🖨️ Print</button>
-
-</div>
+```html
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ಮಕ್ಕಳ ಜಾತಿವಾರು ಘೋಷ್ವಾರೆ</title>
 
 <style>
-body{font-family:Arial;}
+body{
+font-family:Arial,sans-serif;
+background:#f4f7fb;
+margin:15px;
+}
+
+#container{
+max-width:1600px;
+margin:auto;
+background:#fff;
+padding:15px;
+border-radius:12px;
+box-shadow:0 0 15px rgba(0,0,0,.15);
+}
 
 .top-box{
-  text-align:center;
-  margin-bottom:10px;
+text-align:center;
+margin-bottom:15px;
 }
+
 .top-box h2{
-  margin:5px;
+margin:5px;
+color:#0d47a1;
 }
+
 .info{
-  display:flex;
-  justify-content:center;
-  gap:20px;
-  flex-wrap:wrap;
-  font-size:14px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+font-size:14px;
+font-weight:bold;
 }
 
 table{
-  width:100%;
-  border-collapse:collapse;
-  text-align:center;
-  font-size:13px;
+width:100%;
+border-collapse:collapse;
+text-align:center;
+font-size:13px;
 }
+
 th,td{
-  border:1px solid black;
-  padding:4px;
-  min-width:45px;
-}
-th{background:#f2f2f2;}
-
-td[contenteditable]{background:#fffbe6;}
-
-button{
-  padding:6px 12px;
-  margin:5px;
-  cursor:pointer;
+border:1px solid #000;
+padding:5px;
 }
 
-.print-btn{background:#4CAF50;color:#fff;border:none;}
+th{
+background:#1976d2;
+color:#fff;
+}
 
-/* PRINT STYLE */
+td[contenteditable="true"]{
+background:#fffde7;
+}
+
+.total-row{
+background:#ffe082;
+font-weight:bold;
+}
+
+.grand-row{
+background:#ffb74d;
+font-weight:bold;
+font-size:15px;
+}
+
+.btn{
+padding:8px 15px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+margin:5px;
+}
+
+.print-btn{
+background:#2e7d32;
+color:#fff;
+}
+
+.delete-btn{
+background:#d32f2f;
+color:#fff;
+border:none;
+padding:4px 8px;
+border-radius:4px;
+cursor:pointer;
+}
+
 @media print{
-  .no-print{display:none;}
-  body{margin:10px;}
+.no-print{
+display:none;
+}
+
+body{
+background:#fff;
+}
+
+#container{
+box-shadow:none;
+}
 }
 </style>
+</head>
+
+<body>
+
+<div id="container">
+
+<div class="top-box">
+<h2 contenteditable="true">
+ಮಕ್ಕಳ ವರ್ಗವಾರು ಘೋಷ್ವಾರೆ : ಶಾಲೆಯ ಹೆಸರು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ
+</h2>
+
+<div class="info">
+<span>ಶೈಕ್ಷಣಿಕ ವರ್ಷ :
+<b contenteditable="true">2026-27</b></span>
+
+<span>ಕ್ಲಸ್ಟರ್ :
+<b contenteditable="true">ಟೈಪ್ ಮಾಡಿ</b></span>
+
+<span>ತಾಲ್ಲೂಕು :
+<b contenteditable="true">ಟೈಪ್ ಮಾಡಿ</b></span>
+
+<span>ಜಿಲ್ಲೆ :
+<b contenteditable="true">ಟೈಪ್ ಮಾಡಿ ರಚನೆ: ಮನೋಹರ ಆರ್‌ KGF </b></span>
+</div>
+
+</div>
+
+<table id="dataTable">
+
+<thead>
+
+<tr>
+<th rowspan="2">ಕ್ರ.ಸಂ</th>
+<th rowspan="2">ತರಗತಿ</th>
+
+<th colspan="2">ಪರಿಶಿಷ್ಟ ಜಾತಿ</th>
+<th colspan="2">ಪರಿಶಿಷ್ಟ ಪಂಗಡ</th>
+<th colspan="2">ಪ್ರವರ್ಗ-1</th>
+<th colspan="2">ಅಲ್ಪಸಂಖ್ಯಾತರು</th>
+<th colspan="2">OBC General</th>
+
+
+<th rowspan="2">ಒಟ್ಟು ಗಂಡು</th>
+<th rowspan="2">ಒಟ್ಟು ಹೆಣ್ಣು</th>
+<th rowspan="2">ಒಟ್ಟು</th>
+
+<th rowspan="2" class="no-print">Action</th>
+</tr>
+
+<tr>
+<th>ಗಂಡು</th><th>ಹೆಣ್ಣು</th>
+<th>ಗಂಡು</th><th>ಹೆಣ್ಣು</th>
+<th>ಗಂಡು</th><th>ಹೆಣ್ಣು</th>
+<th>ಗಂಡು</th><th>ಹೆಣ್ಣು</th>
+<th>ಗಂಡು</th><th>ಹೆಣ್ಣು</th>
+</tr>
+
+</thead>
+
+<tbody id="tbody"></tbody>
+
+</table>
+
+<br>
+
+<button class="btn print-btn no-print" onclick="window.print()">
+🖨️ Print
+</button>
+
+</div>
 
 <script>
 
-let tbody = document.getElementById("tbody");
+const tbody=document.getElementById("tbody");
 
-// CREATE ROW
-function createRow(label, type){
-  let tr = document.createElement("tr");
-  tr.dataset.type = type;
+function createRow(label,type){
 
-  let td0 = document.createElement("td");
-  td0.className="serial";
-  tr.appendChild(td0);
+let tr=document.createElement("tr");
+tr.dataset.type=type;
 
-  let td1 = document.createElement("td");
-  td1.innerText = label;
-  if(type=="normal") td1.contentEditable=true;
-  tr.appendChild(td1);
-
-  for(let i=0;i<6;i++){
-    let td = document.createElement("td");
-    td.innerText="0";
-
-    if(type=="normal"){
-      td.contentEditable=true;
-      td.oninput = ()=>calcRow(tr);
-    }
-
-    tr.appendChild(td);
-  }
-
-  let tm = document.createElement("td");
-  tm.className="tm"; tr.appendChild(tm);
-
-  let tf = document.createElement("td");
-  tf.className="tf"; tr.appendChild(tf);
-
-  let act = document.createElement("td");
-  act.className="no-print";
-
-  if(type=="normal"){
-    act.innerHTML='<button onclick="deleteRow(this)">❌</button>';
-  }
-
-  tr.appendChild(act);
-
-  if(type!="normal") tr.style.background="#ddd";
-
-  tbody.appendChild(tr);
+if(type==="total1" || type==="total2"){
+tr.classList.add("total-row");
 }
 
-// INIT
-for(let i=1;i<=5;i++) createRow(i+"ನೇ","normal");
+if(type==="grand"){
+tr.classList.add("grand-row");
+}
+
+let serial=document.createElement("td");
+serial.className="serial";
+tr.appendChild(serial);
+
+let cls=document.createElement("td");
+cls.innerText=label;
+
+if(type==="normal"){
+cls.contentEditable=true;
+}
+
+tr.appendChild(cls);
+
+for(let i=0;i<10;i++){
+
+let td=document.createElement("td");
+td.innerText="0";
+
+if(type==="normal"){
+td.contentEditable=true;
+td.oninput=calculate;
+}
+
+tr.appendChild(td);
+}
+
+let male=document.createElement("td");
+male.className="male";
+tr.appendChild(male);
+
+let female=document.createElement("td");
+female.className="female";
+tr.appendChild(female);
+
+let total=document.createElement("td");
+total.className="total";
+tr.appendChild(total);
+
+let action=document.createElement("td");
+action.className="no-print";
+
+if(type==="normal"){
+action.innerHTML=
+'<button class="delete-btn" onclick="deleteRow(this)">❌</button>';
+}
+
+tr.appendChild(action);
+
+tbody.appendChild(tr);
+}
+
+/* 1 ರಿಂದ 5 */
+
+for(let i=1;i<=5;i++){
+createRow(i+"ನೇ","normal");
+}
+
 createRow("1-5 ಒಟ್ಟು","total1");
 
-for(let i=6;i<=10;i++) createRow(i+"ನೇ","normal");
+/* 6 ರಿಂದ 10 */
+
+for(let i=6;i<=10;i++){
+createRow(i+"ನೇ","normal");
+}
+
 createRow("6-10 ಒಟ್ಟು","total2");
+
+/* Grand Total */
 
 createRow("ಒಟ್ಟು","grand");
 
-updateSerial();
-calcTotals();
+function calculate(){
 
-// SERIAL
-function updateSerial(){
-  let n=1;
-  document.querySelectorAll("#tbody tr").forEach(r=>{
-    if(r.dataset.type=="normal"){
-      r.querySelector(".serial").innerText=n++;
-    }else{
-      r.querySelector(".serial").innerText="";
-    }
-  });
+let rows=document.querySelectorAll("#tbody tr");
+
+let serial=1;
+
+rows.forEach(r=>{
+if(r.dataset.type==="normal"){
+r.querySelector(".serial").innerText=serial++;
+}
+});
+
+let g1=Array(10).fill(0);
+let g2=Array(10).fill(0);
+
+let section=1;
+
+rows.forEach(r=>{
+
+if(r.dataset.type==="total1"){
+section=2;
+return;
 }
 
-// ROW TOTAL
-function calcRow(row){
-  let tds = row.querySelectorAll("td");
-
-  let m=0,f=0;
-
-  for(let i=2;i<=7;i++){
-    let v=parseInt(tds[i].innerText)||0;
-    if(i%2==0) m+=v;
-    else f+=v;
-  }
-
-  row.querySelector(".tm").innerText=m;
-  row.querySelector(".tf").innerText=f;
-
-  calcTotals();
+if(r.dataset.type==="total2"){
+section=3;
+return;
 }
 
-// TOTAL LOGIC
-function calcTotals(){
+if(r.dataset.type==="normal"){
 
-  let rows = document.querySelectorAll("#tbody tr");
+let tds=r.querySelectorAll("td");
 
-  let g1=[0,0,0,0,0,0];
-  let g2=[0,0,0,0,0,0];
+let male=0;
+let female=0;
 
-  let section=1;
+for(let i=0;i<10;i++){
 
-  rows.forEach(r=>{
+let val=parseInt(tds[i+2].innerText)||0;
 
-    if(r.dataset.type=="total1") section=2;
-    else if(r.dataset.type=="total2") section=3;
+if(section===1) g1[i]+=val;
+if(section===2) g2[i]+=val;
 
-    if(r.dataset.type=="normal"){
-
-      let tds=r.querySelectorAll("td");
-
-      for(let i=0;i<6;i++){
-        let val=parseInt(tds[i+2].innerText)||0;
-
-        if(section==1) g1[i]+=val;
-        else if(section==2) g2[i]+=val;
-      }
-    }
-  });
-
-  let t1=document.querySelector('[data-type="total1"]').querySelectorAll("td");
-  for(let i=0;i<6;i++) t1[i+2].innerText=g1[i];
-
-  let t2=document.querySelector('[data-type="total2"]').querySelectorAll("td");
-  for(let i=0;i<6;i++) t2[i+2].innerText=g2[i];
-
-  let g=document.querySelector('[data-type="grand"]').querySelectorAll("td");
-  for(let i=0;i<6;i++) g[i+2].innerText=g1[i]+g2[i];
-
-  document.querySelector('[data-type="total1"] .tm').innerText = g1[0]+g1[2]+g1[4];
-  document.querySelector('[data-type="total1"] .tf').innerText = g1[1]+g1[3]+g1[5];
-
-  document.querySelector('[data-type="total2"] .tm').innerText = g2[0]+g2[2]+g2[4];
-  document.querySelector('[data-type="total2"] .tf').innerText = g2[1]+g2[3]+g2[5];
-
-  document.querySelector('[data-type="grand"] .tm').innerText =
-    (g1[0]+g1[2]+g1[4])+(g2[0]+g2[2]+g2[4]);
-
-  document.querySelector('[data-type="grand"] .tf').innerText =
-    (g1[1]+g1[3]+g1[5])+(g2[1]+g2[3]+g2[5]);
+if(i%2===0){
+male+=val;
+}else{
+female+=val;
+}
 }
 
-// DELETE
+r.querySelector(".male").innerText=male;
+r.querySelector(".female").innerText=female;
+r.querySelector(".total").innerText=male+female;
+
+}
+
+});
+
+let t1=document.querySelector('[data-type="total1"]');
+let t2=document.querySelector('[data-type="total2"]');
+let grand=document.querySelector('[data-type="grand"]');
+
+let m1=0,f1=0,m2=0,f2=0;
+
+for(let i=0;i<10;i++){
+
+t1.children[i+2].innerText=g1[i];
+t2.children[i+2].innerText=g2[i];
+grand.children[i+2].innerText=g1[i]+g2[i];
+
+if(i%2===0){
+m1+=g1[i];
+m2+=g2[i];
+}else{
+f1+=g1[i];
+f2+=g2[i];
+}
+}
+
+t1.querySelector(".male").innerText=m1;
+t1.querySelector(".female").innerText=f1;
+t1.querySelector(".total").innerText=m1+f1;
+
+t2.querySelector(".male").innerText=m2;
+t2.querySelector(".female").innerText=f2;
+t2.querySelector(".total").innerText=m2+f2;
+
+grand.querySelector(".male").innerText=m1+m2;
+grand.querySelector(".female").innerText=f1+f2;
+grand.querySelector(".total").innerText=(m1+m2)+(f1+f2);
+
+}
+
 function deleteRow(btn){
-  btn.parentNode.parentNode.remove();
-  updateSerial();
-  calcTotals();
+btn.closest("tr").remove();
+calculate();
 }
 
-// ADD ROW
-function addRow(){
-  createRow("New","normal");
-  updateSerial();
-}
+calculate();
 
 </script>
+
+</body>
+</html>
 ```
